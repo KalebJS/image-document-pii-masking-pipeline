@@ -43,8 +43,25 @@ class DegradationAnalyzer:
         x2 = min(img_array.shape[1], bbox.x2 + context_margin)
         y2 = min(img_array.shape[0], bbox.y2 + context_margin)
 
+        # Check if region is valid
+        if x2 <= x1 or y2 <= y1:
+            log.error(
+                "invalid_bbox_region",
+                bbox={"x1": bbox.x1, "y1": bbox.y1, "x2": bbox.x2, "y2": bbox.y2},
+                image_size={"width": img_array.shape[1], "height": img_array.shape[0]},
+            )
+            raise ValueError(
+                f"Bounding box ({bbox.x1}, {bbox.y1}, {bbox.x2}, {bbox.y2}) is out of bounds "
+                f"for image of size ({img_array.shape[1]}, {img_array.shape[0]})"
+            )
+
         # Extract context region
         context_region = img_array[y1:y2, x1:x2]
+
+        # Additional check for empty region
+        if context_region.size == 0:
+            log.error("empty_context_region", bbox=bbox)
+            raise ValueError(f"Context region is empty for bbox {bbox}")
 
         # Analyze noise
         noise_level = self._estimate_noise(context_region)

@@ -1,10 +1,72 @@
 # Python-generated files
 __pycache__/
 *.py[oc]
+*.pyd
+*.so
 build/
 dist/
 wheels/
 *.egg-info
+.eggs/
 
 # Virtual environments
-.venv
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.hypothesis/
+
+# Type checking
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pytype/
+
+# Documentation
+docs/_build/
+site/
+
+# Models and data
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+models/
+checkpoints/
+cache/
+.cache/
+
+# Test outputs
+test_document.png
+test_document_masked.png
+*_masked.png
+output/
+results/
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.local
+
+# External dependencies
+external/
+
+.kiro

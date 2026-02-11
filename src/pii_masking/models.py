@@ -67,11 +67,31 @@ class MaskingResult(BaseModel):
         self.image.save(path)
 
 
+class DeviceInfo(BaseModel):
+    """Information about selected device."""
+
+    device: str  # "cuda", "mps", or "cpu"
+    requested_device: str  # Original request
+    fallback_occurred: bool
+    device_name: str | None = None  # GPU name if available
+
+
+class ModelCacheInfo(BaseModel):
+    """Information about cached models."""
+
+    model_name: str
+    cache_path: Path
+    size_mb: float
+    last_accessed: float  # Unix timestamp
+
+
 class PipelineConfig(TypedDict, total=False):
     """Configuration for masking pipeline."""
 
-    device: str  # "cuda" or "cpu"
+    device: str  # "cuda", "mps", "cpu", or "auto"
     anytext_model_path: str | None
     paint_by_example_model: str
     enable_degradation_matching: bool
     degradation_strength: float
+    cache_dir: str | None  # Custom cache directory
+    enable_ml_blending: bool  # Toggle Paint by Example vs simple blending

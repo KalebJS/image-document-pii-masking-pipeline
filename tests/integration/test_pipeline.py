@@ -36,20 +36,26 @@ def test_pipeline_initialization():
 
 def test_mask_document(test_image, mask_regions):
     """Test document masking."""
+    from unittest.mock import patch
+    
     pipeline = PIIMaskingPipeline(
         device="cpu",
         enable_degradation_matching=False,  # Faster for testing
+        enable_ml_blending=False,  # Faster for testing
     )
 
-    result = pipeline.mask_document(
-        image_path=test_image,
-        mask_regions=mask_regions,
-        use_simple_blending=True,  # Faster for testing
-    )
+    # Mock AnyText render to avoid needing actual model
+    with patch('pii_masking.text_renderer.AnyTextModel.render') as mock_render:
+        mock_render.return_value = Image.new("RGB", (400, 300), color="white")
+        
+        result = pipeline.mask_document(
+            image_path=test_image,
+            mask_regions=mask_regions,
+        )
 
-    assert result is not None
-    assert result.image is not None
-    assert len(result.masked_regions) == 1
+        assert result is not None
+        assert result.image is not None
+        assert len(result.masked_regions) == 1
 
 
 def test_degradation_analysis(test_image, mask_regions):
